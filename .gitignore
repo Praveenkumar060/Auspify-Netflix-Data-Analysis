@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.DS_Store
+Thumbs.db
+# Keep the full course dataset private when publishing code.
+data/Dataset.csv
+output/netflix_cleaned.csv
