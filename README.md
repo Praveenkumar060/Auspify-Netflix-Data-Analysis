@@ -1,17 +1,17 @@
-# Netflix data cleaning and preparation
+﻿# Netflix data cleaning and preparation
 
-**Auspify Technologies · Data Analysis Using Python · Task 1**  
+**Auspify Technologies Â· Data Analysis Using Python Â· Task 1**  
 Praveen Kumar M
 
 This project prepares the supplied catalogue for analysis. It keeps the original CSV intact, exports a clean copy and shows which records were removed. Open [the Tamil walkthrough](START_HERE_TA.md) for a guided first run.
 
-![Cleaning report with all four pairs of matching records](screenshots/task1_report.png)
+![Cleaning report with all four pairs of matching records](output/quality_report.svg)
 
 ## Run in VS Code
 
-Extract the ZIP first. In VS Code, choose **File → Open Folder** and select the folder that contains `task1.py`. Open **Terminal → New Terminal**. Use Python 3.10 or newer. The project was tested with Python 3.12 and pandas 2.2.3.
+Extract the ZIP first. In VS Code, choose **File â†’ Open Folder** and select the folder that contains `task1.py`. Open **Terminal â†’ New Terminal**. Use Python 3.10 or newer. The project was tested with Python 3.12 and pandas 2.2.3.
 
-**Windows · PowerShell or Command Prompt**
+**Windows Â· PowerShell or Command Prompt**
 
 ```powershell
 py -m venv .venv
@@ -39,13 +39,13 @@ For a later run, repeat only the last command. To use VS Code's Run button, inst
 | `output/netflix_cleaned.csv` | The export has 8,786 rows and all 10 original columns. It contains 6,123 movies and 2,663 TV shows. |
 | `output/duplicate_log.csv` | The four extra rows are listed with the ID of the row kept for each one. |
 | `output/quality_report.svg` | Open in a browser to see the current report. The script recreates it on every run. |
-| `screenshots/task1_report.png` | A screenshot of the rendered report for the supplied data. It is a fixed reference image. |
+| `output/quality_report.svg` | A screenshot of the rendered report for the supplied data. It is a fixed reference image. |
 
 `task1.py` contains the cleaning steps. `report.py` fills `report_template.svg.txt` with the latest results. Only pandas needs to be installed.
 
 ## Why four rows were removed
 
-All 8,790 original IDs are different. Comparing entire rows therefore finds zero copies. Comparing the other nine fields finds three pairs before cleaning. The title of record `s6530` has an extra non-breaking space after “Consequences”. Removing that space reveals a fourth match with `s3372`.
+All 8,790 original IDs are different. Comparing entire rows therefore finds zero copies. Comparing the other nine fields finds three pairs before cleaning. The title of record `s6530` has an extra non-breaking space after â€œConsequencesâ€. Removing that space reveals a fourth match with `s3372`.
 
 The script keeps the first row only when **all nine non-ID fields** match after cleaning. This rule defines a duplicate for this project. It keeps records with the same title if other details differ. The log preserves both IDs in case the source treats them as separate listings.
 
@@ -76,3 +76,4 @@ The seven tests cover row totals, logged pairs, missing values, valid repeated t
 ## Source
 
 Auspify Technologies supplied [the task description and Dataset.csv](https://drive.google.com/drive/folders/1mJmGbrwELT6iUBrdiP_xHb_yANMI6OZg). This ZIP includes the input for local practice. The Git ignore rules leave the full input and cleaned CSV out of new commits by default. If using a code-only checkout, save the supplied file at `data/Dataset.csv` before running.
+
